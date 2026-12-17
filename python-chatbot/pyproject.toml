@@ -1,0 +1,13 @@
+[project]
+name = "idemcore-python-chatbot"
+version = "0.1.0"
+description = "Starter: a terminal chatbot that shows and checks the signed receipt of every answer"
+license = "Apache-2.0"
+requires-python = ">=3.9"
+
+[tool.ruff]
+line-length = 110
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "B", "UP"]

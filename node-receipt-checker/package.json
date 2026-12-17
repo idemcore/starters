@@ -1,0 +1,25 @@
+{
+  "name": "idemcore-node-receipt-checker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Starter: check an Idemcore receipt offline and print PASS or FAIL",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node check.mjs",
+    "sample": "node check.mjs samples/synthetic-receipt.json --key samples/test-key.jwk.json",
+    "test": "node --test test/check.test.mjs",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@idemcore/sdk": "0.5.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.0"
+  }
+}

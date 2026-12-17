@@ -1,0 +1,28 @@
+{
+  "name": "idemcore-nextjs-chatbot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Starter: a Next.js chatbot that shows and checks the signed receipt of every answer",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "test": "node --test test/ask.test.mjs test/i18n.test.mjs"
+  },
+  "dependencies": {
+    "@idemcore/sdk": "0.5.0",
+    "next": "16.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.2"
+  }
+}

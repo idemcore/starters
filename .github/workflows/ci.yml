@@ -1,0 +1,74 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  python-chatbot:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: python-chatbot
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install --require-hashes -r requirements.txt -r requirements-dev.txt
+      - run: ruff check . && ruff format --check .
+      - run: python -m unittest discover -s tests -v
+
+  node-receipt-checker:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: node-receipt-checker
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm test
+      - name: sample must PASS
+        run: |
+          npm run -s sample | tee sample.out
+          grep -qx PASS sample.out
+      - name: tampered sample must FAIL
+        run: |
+          set +e
+          node check.mjs samples/tampered-receipt.json --key samples/test-key.jwk.json > tampered.out
+          code=$?
+          set -e
+          cat tampered.out
+          test "$code" -eq 1
+          grep -qx FAIL tampered.out
+
+  nextjs-chatbot:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: nextjs-chatbot
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
